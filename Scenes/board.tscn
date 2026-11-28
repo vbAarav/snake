@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://cjgdw3yt0fp6d"]
 
-[ext_resource type="Script" uid="uid://c861exkagc8yt" path="res://Scenes/board.gd" id="1_2wvcj"]
+[ext_resource type="Script" uid="uid://c861exkagc8yt" path="res://Scripts/board.gd" id="1_2wvcj"]
 [ext_resource type="Script" uid="uid://d04ndsinhmfy" path="res://Scripts/snake.gd" id="1_tnbny"]
+[ext_resource type="PackedScene" uid="uid://c10x48xnpfnw3" path="res://Scenes/apple.tscn" id="2_uh3b8"]
 
 [sub_resource type="Gradient" id="Gradient_tnbny"]
 offsets = PackedFloat32Array(1)
@@ -49,6 +50,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAQAAAAIAAQAAAAA
 tile_set = SubResource("TileSet_dpftg")
 script = ExtResource("1_2wvcj")
 Snake = NodePath("Snake")
+Apple = ExtResource("2_uh3b8")
 
 [node name="Snake" type="Node2D" parent="." unique_id=3698531]
 script = ExtResource("1_tnbny")

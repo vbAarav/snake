@@ -2,6 +2,7 @@ extends TileMapLayer
 
 # References
 @export var Snake: Node2D
+@export var Apple: PackedScene
 
 # Variables
 var direction: Vector2i = Vector2i(1, 0)
@@ -15,11 +16,15 @@ const TICK_RATE: float = 0.4
 
 func _ready() -> void:
 	Snake.position = map_to_local(current_board_position)
-
+	
+	var apple_instance = Apple.instantiate()
+	apple_instance.position = map_to_local(Vector2i(4, 4))
+	add_child(apple_instance)
+	
 func _physics_process(delta):
 	get_inputs()
 	move_snake()
-	cumulative_time += delta
+	cumulative_time += delta	
 
 func get_inputs():
 	if Input.is_action_just_pressed("ui_right"):

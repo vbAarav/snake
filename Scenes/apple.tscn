@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c10x48xnpfnw3"]
+
+[sub_resource type="Gradient" id="Gradient_f1xw7"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dpftg"]
+gradient = SubResource("Gradient_f1xw7")
+
+[node name="Apple" type="Node2D" unique_id=1383116601]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1495172200]
+texture = SubResource("GradientTexture2D_dpftg")
