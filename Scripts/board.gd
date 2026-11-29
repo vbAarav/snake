@@ -8,6 +8,7 @@ extends TileMapLayer
 var direction: Vector2i = Vector2i(1, 0)
 var current_board_position: Vector2i = Vector2i.ONE
 var cumulative_time: float = 0
+var apples: Array[Node2D] = []
 
 # Constants
 const MAX_WIDTH: int = 10
@@ -17,14 +18,15 @@ const TICK_RATE: float = 0.4
 func _ready() -> void:
 	Snake.position = map_to_local(current_board_position)
 	
-	var apple_instance = Apple.instantiate()
-	apple_instance.position = map_to_local(Vector2i(4, 4))
-	add_child(apple_instance)
-	
 func _physics_process(delta):
 	get_inputs()
-	move_snake()
-	cumulative_time += delta	
+	if cumulative_time > TICK_RATE:
+		move_snake(Vector2i(clampi(current_board_position.x + direction.x, 0, MAX_WIDTH - 1), clampi(current_board_position.y + direction.y, 0, MAX_HEIGHT - 1)))
+		cumulative_time = 0
+	cumulative_time += delta
+	
+	if apples.is_empty():
+		spawn_apple(Vector2i(randi() % MAX_WIDTH, randi() % MAX_HEIGHT))	
 
 func get_inputs():
 	if Input.is_action_just_pressed("ui_right"):
@@ -36,10 +38,18 @@ func get_inputs():
 	elif Input.is_action_just_pressed("ui_down"):
 		direction = Vector2i(0, 1)
 	
-func move_snake():
-	if cumulative_time > TICK_RATE:
-		current_board_position = Vector2i(clampi(current_board_position.x + direction.x, 0, MAX_WIDTH - 1), clampi(current_board_position.y + direction.y, 0, MAX_HEIGHT - 1))
-		Snake.position = map_to_local(current_board_position)
-		cumulative_time = 0
+func move_snake(_position):
+	for apple in apples.filter(func(x): local_to_map(x.position) != _position):
+		print(apple)		
+	Snake.position = map_to_local(_position)
+	current_board_position = _position
+	
+func spawn_apple(_position):
+	var apple_instance = Apple.instantiate()
+	apple_instance.position = map_to_local(_position)
+	add_child(apple_instance)
+	apples.append(apple_instance)
+	
+	
 		
 	
